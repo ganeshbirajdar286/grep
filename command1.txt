@@ -1,0 +1,190 @@
+1) grep Amelia user.csv 
+1015,Amelia,Thomas,Amelia.Thomas@yopmail.com,Amelia.Thomas@gmail.com,teacher
+
+2) use case insensitive
+ grep -i amelia user.csv 
+1015,Amelia,Thomas,Amelia.Thomas@yopmail.com,Amelia.Thomas@gmail.com,teacher
+
+3)use -v   we get data  which is not Amelia
+       grep -v Amelia user.csv   
+id,firstname,lastname,email,email2,profession
+1000,John,Smith,John.Smith@yopmail.com,John.Smith@gmail.com,developer
+1001,Emma,Johnson,Emma.Johnson@yopmail.com,Emma.Johnson@gmail.com,doctor
+1002,Liam,Williams,Liam.Williams@yopmail.com,Liam.Williams@gmail.com,teacher
+1003,Olivia,Brown,Olivia.Brown@yopmail.com,Olivia.Brown@gmail.com,engineer
+1004,Noah,Jones,Noah.Jones@yopmail.com,Noah.Jones@gmail.com,firefighter
+1005,Ava,Garcia,Ava.Garcia@yopmail.com,Ava.Garcia@gmail.com,police officer
+1006,William,Miller,William.Miller@yopmail.com,William.Miller@gmail.com,developer
+1007,Sophia,Davis,Sophia.Davis@yopmail.com,Sophia.Davis@gmail.com,nurse
+1008,James,Rodriguez,James.Rodriguez@yopmail.com,James.Rodriguez@gmail.com,doctor
+1009,Isabella,Martinez,Isabella.Martinez@yopmail.com,Isabella.Martinez@gmail.com,teacher
+1010,Benjamin,Hernandez,Benjamin.Hernandez@yopmail.com,Benjamin.Hernandez@gmail.com,developer
+1011,Mia,Lopez,Mia.Lopez@yopmail.com,Mia.Lopez@gmail.com,designer
+1012,Lucas,Gonzalez,Lucas.Gonzalez@yopmail.com,Lucas.Gonzalez@gmail.com,engineer
+1013,Charlotte,Wilson,Charlotte.Wilson@yopmail.com,Charlotte.Wilson@gmail.com,doctor
+
+4) for count we use -c 
+grep -c doctor user.csv 
+7
+
+
+5) -w use  match whole words only.
+grep -iw  Ameli user.csv 
+
+6) -n it return on which line the key match 
+grep -in  Ameli user.csv 
+17:1015,Amelia,Thomas,Amelia.Thomas@yopmail.com,Amelia.Thomas@gmail.com,teacher
+
+7) we find a key word in multiple files 
+grep -i  Ameli user.csv sample.txt employee.csv 
+user.csv:1015,Amelia,Thomas,Amelia.Thomas@yopmail.com,Amelia.Thomas@gmail.com,teacher
+
+8) -h to supress the name of files
+grep -ih  Ameli user.csv sample.txt employee.csv 
+1015,Amelia,Thomas,Amelia.Thomas@yopmail.com,Amelia.Thomas@gmail.com,teacher
+
+9) -e is use to add multiple keyword for search 
+grep -ie  Amelia -e William  user.csv 
+1002,Liam,Williams,Liam.Williams@yopmail.com,Liam.Williams@gmail.com,teacher
+1006,William,Miller,William.Miller@yopmail.com,William.Miller@gmail.com,developer
+1015,Amelia,Thomas,Amelia.Thomas@yopmail.com,Amelia.Thomas@gmail.com,teacher
+
+or 
+
+use egrep 
+egrep "Amelia|William"  user.csv 
+1002,Liam,Williams,Liam.Williams@yopmail.com,Liam.Williams@gmail.com,teacher
+1006,William,Miller,William.Miller@yopmail.com,William.Miller@gmail.com,developer
+1015,Amelia,Thomas,Amelia.Thomas@yopmail.com,Amelia.Thomas@gmail.com,teacher
+
+useing egrep we can find keyword in multiplefiles
+
+egrep "Amelia|William"  user.csv sample.txt employee.csv 
+user.csv:1002,Liam,Williams,Liam.Williams@yopmail.com,Liam.Williams@gmail.com,teacher
+user.csv:1006,William,Miller,William.Miller@yopmail.com,William.Miller@gmail.com,developer
+user.csv:1015,Amelia,Thomas,Amelia.Thomas@yopmail.com,Amelia.Thomas@gmail.com,teacher
+
+
+10) -l  is use when we want if the key is  present the return file name not whole data
+grep -le  Amelia -e William user.csv sample.txt employee.csv 
+user.csv
+
+
+11) -f    reads search patterns from a file instead of specifying them on the command line. 
+    
+grep -f username.txt  user.csv 
+id,firstname,lastname,email,email2,profession
+1000,John,Smith,John.Smith@yopmail.com,John.Smith@gmail.com,developer
+1001,Emma,Johnson,Emma.Johnson@yopmail.com,Emma.Johnson@gmail.com,doctor
+1002,Liam,Williams,Liam.Williams@yopmail.com,Liam.Williams@gmail.com,teacher
+1003,Olivia,Brown,Olivia.Brown@yopmail.com,Olivia.Brown@gmail.com,engineer
+1004,Noah,Jones,Noah.Jones@yopmail.com,Noah.Jones@gmail.com,firefighter
+1005,Ava,Garcia,Ava.Garcia@yopmail.com,Ava.Garcia@gmail.com,police officer
+1006,William,Miller,William.Miller@yopmail.com,William.Miller@gmail.com,developer
+1007,Sophia,Davis,Sophia.Davis@yopmail.com,Sophia.Davis@gmail.com,nurse
+1008,James,Rodriguez,James.Rodriguez@yopmail.com,James.Rodriguez@gmail.com,doctor
+1009,Isabella,Martinez,Isabella.Martinez@yopmail.com,Isabella.Martinez@gmail.com,teacher
+1010,Benjamin,Hernandez,Benjamin.Hernandez@yopmail.com,Benjamin.Hernandez@gmail.com,developer
+1011,Mia,Lopez,Mia.Lopez@yopmail.com,Mia.Lopez@gmail.com,designer
+1012,Lucas,Gonzalez,Lucas.Gonzalez@yopmail.com,Lucas.Gonzalez@gmail.com,engineer
+1013,Charlotte,Wilson,Charlotte.Wilson@yopmail.com,Charlotte.Wilson@gmail.com,doctor
+1014,Henry,Anderson,Henry.Anderson@yopmail.com,Henry.Anderson@gmail.com,developer
+1015,Amelia,Thomas,Amelia.Thomas@yopmail.com,Amelia.Thomas@gmail.com,teacher
+1016,Alexander,Taylor,Alexander.Taylor@yopmail.com,Alexander.Taylor@gmail.com,lawyer
+1017,Evelyn,Moore,Evelyn.Moore@yopmail.com,Evelyn.Moore@gmail.com,nurse
+1018,Michael,Jackson,Michael.Jackson@yopmail.com,Michael.Jackson@gmail.com,developer
+
+
+12) ^   it is use  when we want something start with
+
+ grep ^100 user.csv 
+1000,John,Smith,John.Smith@yopmail.com,John.Smith@gmail.com,developer
+1001,Emma,Johnson,Emma.Johnson@yopmail.com,Emma.Johnson@gmail.com,doctor
+1002,Liam,Williams,Liam.Williams@yopmail.com,Liam.Williams@gmail.com,teacher
+1003,Olivia,Brown,Olivia.Brown@yopmail.com,Olivia.Brown@gmail.com,engineer
+1004,Noah,Jones,Noah.Jones@yopmail.com,Noah.Jones@gmail.com,firefighter
+1005,Ava,Garcia,Ava.Garcia@yopmail.com,Ava.Garcia@gmail.com,police officer
+1006,William,Miller,William.Miller@yopmail.com,William.Miller@gmail.com,developer
+1007,Sophia,Davis,Sophia.Davis@yopmail.com,Sophia.Davis@gmail.com,nurse
+1008,James,Rodriguez,James.Rodriguez@yopmail.com,James.Rodriguez@gmail.com,doctor
+1009,Isabella,Martinez,Isabella.Martinez@yopmail.com,Isabella.Martinez@gmail.com,teacher
+
+13) $ it is use  when we want something end with
+
+ grep '\.com,' user.csv
+Explanation
+\. → literal dot (.)
+com → the text "com"
+$ → end of line
+
+1000,John,Smith,John.Smith@yopmail.com,John.Smith@gmail.com,developer
+1001,Emma,Johnson,Emma.Johnson@yopmail.com,Emma.Johnson@gmail.com,doctor
+1002,Liam,Williams,Liam.Williams@yopmail.com,Liam.Williams@gmail.com,teacher
+1003,Olivia,Brown,Olivia.Brown@yopmail.com,Olivia.Brown@gmail.com,engineer
+1004,Noah,Jones,Noah.Jones@yopmail.com,Noah.Jones@gmail.com,firefighter
+1005,Ava,Garcia,Ava.Garcia@yopmail.com,Ava.Garcia@gmail.com,police officer
+1006,William,Miller,William.Miller@yopmail.com,William.Miller@gmail.com,developer
+1007,Sophia,Davis,Sophia.Davis@yopmail.com,Sophia.Davis@gmail.com,nurse
+1008,James,Rodriguez,James.Rodriguez@yopmail.com,James.Rodriguez@gmail.com,doctor
+1009,Isabella,Martinez,Isabella.Martinez@yopmail.com,Isabella.Martinez@gmail.com,teacher
+1010,Benjamin,Hernandez,Benjamin.Hernandez@yopmail.com,Benjamin.Hernandez@gmail.com,developer
+
+14) -R for recursive  search in dir
+
+grep -R "Raju" grep/
+grep/sample.txt:101  Raju    Rastogi  Manager     Loan     37000
+grep/command1.txt: grep -R "Raju" grep/
+grep/command1.txt:grep/sample.txt:101  Raju    Rastogi  Manager     Loan     37000
+
+or 
+
+grep  "Raju" grep/*
+grep/command1.txt: grep -R "Raju" grep/
+grep/command1.txt:grep/sample.txt:101  Raju    Rastogi  Manager     Loan     37000
+grep/sample.txt:101  Raju    Rastogi  Manager     Loan     37000
+
+15) if you want search but don't want to print use -q
+ganesh@ganesh-IdeaPad-Gaming-3-15ARH05:~$ grep -iq john user.csv
+ganesh@ganesh-IdeaPad-Gaming-3-15ARH05:~$ echo $?
+0
+
+if 0 come query run 
+
+16) if you want to supress error message we use -s 
+
+
+17) pgrep is  use for process id 
+
+ ps -ef |grep mysql
+mysql       1705       1  0 07:44 ?        00:03:25 /usr/sbin/mysqld
+ganesh     39564   14172  0 13:59 pts/0    00:00:00 grep --color=auto mysql
+
+this use  for process  id  searching 
+pgrep mysql
+1705
+
+18) fgrep It searches for literal strings and does not interpret regular expressions.
+
+fgrep .com user.csv 
+1000,John,Smith,John.Smith@yopmail.com,John.Smith@gmail.com,developer
+1001,Emma,Johnson,Emma.Johnson@yopmail.com,Emma.Johnson@gmail.com,doctor
+1002,Liam,Williams,Liam.Williams@yopmail.com,Liam.Williams@gmail.com,teacher
+1003,Olivia,Brown,Olivia.Brown@yopmail.com,Olivia.Brown@gmail.com,engineer
+1004,Noah,Jones,Noah.Jones@yopmail.com,Noah.Jones@gmail.com,firefighter
+1005,Ava,Garcia,Ava.Garcia@yopmail.com,Ava.Garcia@gmail.com,police officer
+1006,William,Miller,William.Miller@yopmail.com,William.Miller@gmail.com,developer
+1007,Sophia,Davis,Sophia.Davis@yopmail.com,Sophia.Davis@gmail.com,nurse
+1008,James,Rodriguez,James.Rodriguez@yopmail.com,James.Rodriguez@gmail.com,doctor
+
+19) zgrep is use search zip file  
+
+ grep -i john  ganesh.zip  this give no result
+
+ zgrep -i  john  ganesh.zip 
+108  John    Paul     Manager     IT       75000
+
+20) pdfgrep use search in pdf
+
+pdfgrep -i  neet-2026 Full\ Test-09.pdf 
+
+ NEET-2026

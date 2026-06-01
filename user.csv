@@ -13,7 +13,28 @@ id,firstname,lastname,email,email2,profession
 1011,Mia,Lopez,Mia.Lopez@yopmail.com,Mia.Lopez@gmail.com,designer
 1012,Lucas,Gonzalez,Lucas.Gonzalez@yopmail.com,Lucas.Gonzalez@gmail.com,engineer
 1013,Charlotte,Wilson,Charlotte.Wilson@yopmail.com,Charlotte.Wilson@gmail.com,doctor
+1014,Henry,Anderson,Henry.Anders grep -f username.txt  user.csv 
+id,firstname,lastname,email,email2,profession
+1000,John,Smith,John.Smith@yopmail.com,John.Smith@gmail.com,developer
+1001,Emma,Johnson,Emma.Johnson@yopmail.com,Emma.Johnson@gmail.com,doctor
+1002,Liam,Williams,Liam.Williams@yopmail.com,Liam.Williams@gmail.com,teacher
+1003,Olivia,Brown,Olivia.Brown@yopmail.com,Olivia.Brown@gmail.com,engineer
+1004,Noah,Jones,Noah.Jones@yopmail.com,Noah.Jones@gmail.com,firefighter
+1005,Ava,Garcia,Ava.Garcia@yopmail.com,Ava.Garcia@gmail.com,police officer
+1006,William,Miller,William.Miller@yopmail.com,William.Miller@gmail.com,developer
+1007,Sophia,Davis,Sophia.Davis@yopmail.com,Sophia.Davis@gmail.com,nurse
+1008,James,Rodriguez,James.Rodriguez@yopmail.com,James.Rodriguez@gmail.com,doctor
+1009,Isabella,Martinez,Isabella.Martinez@yopmail.com,Isabella.Martinez@gmail.com,teacher
+1010,Benjamin,Hernandez,Benjamin.Hernandez@yopmail.com,Benjamin.Hernandez@gmail.com,developer
+1011,Mia,Lopez,Mia.Lopez@yopmail.com,Mia.Lopez@gmail.com,designer
+1012,Lucas,Gonzalez,Lucas.Gonzalez@yopmail.com,Lucas.Gonzalez@gmail.com,engineer
+1013,Charlotte,Wilson,Charlotte.Wilson@yopmail.com,Charlotte.Wilson@gmail.com,doctor
 1014,Henry,Anderson,Henry.Anderson@yopmail.com,Henry.Anderson@gmail.com,developer
+1015,Amelia,Thomas,Amelia.Thomas@yopmail.com,Amelia.Thomas@gmail.com,teacher
+1016,Alexander,Taylor,Alexander.Taylor@yopmail.com,Alexander.Taylor@gmail.com,lawyer
+1017,Evelyn,Moore,Evelyn.Moore@yopmail.com,Evelyn.Moore@gmail.com,nurse
+1018,Michael,Jackson,Michael.Jackson@yopmail.com,Michael.Jackson@gmail.com,developer
+on@yopmail.com,Henry.Anderson@gmail.com,developer
 1015,Amelia,Thomas,Amelia.Thomas@yopmail.com,Amelia.Thomas@gmail.com,teacher
 1016,Alexander,Taylor,Alexander.Taylor@yopmail.com,Alexander.Taylor@gmail.com,lawyer
 1017,Evelyn,Moore,Evelyn.Moore@yopmail.com,Evelyn.Moore@gmail.com,nurse
